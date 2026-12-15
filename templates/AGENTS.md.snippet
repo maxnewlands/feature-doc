@@ -1,0 +1,7 @@
+## Feature spec
+
+`docs/FEATURES.md` is the generated product spec (overview, invariants, non-goals and capabilities).
+
+- Before changing user-visible behaviour, read it — especially **Invariants** and **Not supported**.
+- A change that would break an invariant, drop a listed capability or add something listed as not supported is a spec change: call it out explicitly in your change summary.
+- Regenerate with `docs:build` (CI also runs it on `main`); never hand-edit the file.

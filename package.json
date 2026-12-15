@@ -1,0 +1,24 @@
+{
+  "name": "@maxnewlands/feature-doc",
+  "version": "0.1.0",
+  "description": "Generate a product specification (docs/FEATURES.md) from an app's source code with an LLM",
+  "type": "module",
+  "bin": {
+    "feature-doc": "bin/feature-doc.mjs"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "README.md",
+    "LICENSE",
+    "feature-doc.json.example"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxnewlands/feature-doc.git"
+  }
+}

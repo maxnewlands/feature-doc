@@ -1,0 +1,12 @@
+{
+  "provider": "openai-compatible",
+  "baseURL": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "apiKeyEnv": "DEEPSEEK_API_KEY",
+  "jsonMode": true,
+  "temperature": 0.2,
+  "out": "docs/FEATURES.md",
+  "readme": "README.md",
+  "sourceDirs": ["src", "app", "components", "hooks", "lib"],
+  "extraFiles": ["index.html"]
+}
