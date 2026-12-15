@@ -71,7 +71,7 @@ const cfg = {
   sourceDirs: fileConfig.sourceDirs || ["src", "app", "components", "hooks", "lib"],
   extraFiles: fileConfig.extraFiles || ["index.html"],
   skip: fileConfig.skip || DEFAULT_SKIP,
-  scriptName: fileConfig.scriptName || "scripts/feature-doc.mjs",
+  scriptName: fileConfig.scriptName || "feature-doc",
   temperature: fileConfig.temperature ?? 0.2,
   maxTokens: fileConfig.maxTokens ?? 16000,
 };

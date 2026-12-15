@@ -49,19 +49,29 @@ node bin/feature-doc.mjs check            # fail if stale (no LLM call)
 Flags: `--root <dir>` (default cwd), `--config <file>` (default `<root>/feature-doc.json`),
 `--out <path>`, `--force`, `--allow-shrink`.
 
-### Vendoring into a repo
+### Using it in a repo (git dependency, no npm publish)
 
-No npm publish required — copy `bin/feature-doc.mjs` into the repo as
-`scripts/feature-doc.mjs`, pin to a tag of this repo (`v0.1.0`, …), and wire two scripts:
+Point `package.json` at a tag of this repo:
 
 ```json
 {
+  "devDependencies": {
+    "@maxnewlands/feature-doc": "github:maxnewlands/feature-doc#v0.1.1"
+  },
   "scripts": {
-    "docs:build": "node scripts/feature-doc.mjs",
-    "docs:check": "node scripts/feature-doc.mjs --check"
+    "docs:build": "feature-doc build",
+    "docs:check": "feature-doc check"
   }
 }
 ```
+
+Works with npm, pnpm and bun (public repo → no auth in CI/Vercel). Keep tags immutable; pin a
+commit SHA instead if you ever need to rewrite one. Note that Dependabot generally does not bump
+git dependencies — update the tag by hand (or publish to npm later for semver tooling).
+
+Vendoring instead (e.g. if you prefer zero install-time dependency): copy `bin/feature-doc.mjs`
+into the repo as `scripts/feature-doc.mjs`, set `"scriptName": "scripts/feature-doc.mjs"` in
+`feature-doc.json`, and use `node scripts/feature-doc.mjs` in the two scripts above.
 
 Add `docs:check` to `verify`, and the `templates/ci.yml.snippet` steps to the workflow that runs
 on `main` (it needs `permissions: contents: write` and the model API key as a secret).

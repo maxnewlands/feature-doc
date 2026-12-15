@@ -1,6 +1,6 @@
 {
   "name": "@maxnewlands/feature-doc",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generate a product specification (docs/FEATURES.md) from an app's source code with an LLM",
   "type": "module",
   "bin": {
