@@ -3,5 +3,12 @@
 `docs/FEATURES.md` is the generated product spec (overview, invariants, non-goals and capabilities).
 
 - Before changing user-visible behaviour, read it — especially **Invariants** and **Not supported**.
-- A change that would break an invariant, drop a listed capability or add something listed as not supported is a spec change: call it out explicitly in your change summary.
-- Regenerate with `docs:build` (CI also runs it on `main`); never hand-edit the file.
+- A change that would break an invariant, drop a listed capability, add something listed as not supported, or change a described rule is a spec change.
+- Regenerate the spec in the same change whenever app source changes: `docs:build` (CI also runs it on `main` as a safety net); never hand-edit the file.
+- `docs:check` only proves the spec is fresh, not that the prose is right: never treat a green verify as approval.
+
+## Review cadence — every commit
+
+1. Work on a branch; open a PR. CI verify on a PR runs `docs:check` without regenerating, so the spec must be committed with the change.
+2. Each commit message carries a `Spec:` section: invariants/capabilities added, changed or removed, or `Spec: none — refactor/tooling only`.
+3. After regenerating, present the `docs/FEATURES.md` prose diff (excluding the hash line) to the owner and wait for their OK before pushing, merging or deploying. A hash-only doc diff on a behaviour change means stale prose: fix the source wording, rebuild, and show the diff again.
