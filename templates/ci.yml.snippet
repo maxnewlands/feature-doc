@@ -14,7 +14,10 @@
 #        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 #        git add docs/
 #        git commit -m 'docs: regenerate features'
-#        git push || echo 'docs push failed (read-only token); verify will fail on the stale doc'
+#        # --no-verify: the repo's `prepare` hook installs .githooks, and a pre-push
+#        # hook would run tests here (often before browsers/deps are ready). CI runs
+#        # verify itself below; the docs push must not be swallowed.
+#        git push --no-verify || { echo 'docs push failed; the stale doc will fail verify'; exit 1; }
 #
 # `docs:check` must also run inside `verify` (before build/deploy), and the job needs
 # `permissions: contents: write` to push the regenerated doc.

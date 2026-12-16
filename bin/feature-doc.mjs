@@ -26,8 +26,16 @@ const opt = (name, fallback) => {
   const i = argv.indexOf(name);
   return i !== -1 && argv[i + 1] ? argv[i + 1] : fallback;
 };
+// the documented subcommands are `build` and `check`; --check remains an alias
+const VALUE_FLAGS = ["--root", "--config", "--out"];
+const positional = argv.filter((a, i) => !a.startsWith("-") && !VALUE_FLAGS.includes(argv[i - 1]));
+const COMMAND = positional[0] || "build";
+if (!["build", "check"].includes(COMMAND)) {
+  console.error(`feature-doc: unknown command "${COMMAND}" (use "build" or "check")`);
+  process.exit(1);
+}
 
-const CHECK = has("--check");
+const CHECK = has("--check") || COMMAND === "check";
 const FORCE = has("--force");
 const ALLOW_SHRINK = has("--allow-shrink");
 const ROOT = path.resolve(opt("--root", process.cwd()));
